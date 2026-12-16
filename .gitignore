@@ -9,3 +9,15 @@
 *.log
 __pycache__/
 .DS_Store
+
+node_modules/
+mochi/app/dist/
+mochi/site/.wrangler/
+
+mochi/.secrets/
+
+mochi/app/credentials.json
+
+!mochi/**/*.ts
+
+.wrangler/

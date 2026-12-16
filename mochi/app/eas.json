@@ -1,0 +1,31 @@
+{
+  "cli": {
+    "version": ">= 16.0.0",
+    "appVersionSource": "remote"
+  },
+  "build": {
+    "preview": {
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      }
+    },
+    "production": {
+      "autoIncrement": true,
+      "ios": {
+        "resourceClass": "m-medium",
+        "credentialsSource": "local"
+      }
+    }
+  },
+  "submit": {
+    "production": {
+      "ios": {
+        "ascApiKeyPath": "../.secrets/AuthKey_W3PRU92G69.p8",
+        "ascApiKeyIssuerId": "8c461dda-755e-4556-ae19-869046bbb556",
+        "ascApiKeyId": "W3PRU92G69",
+        "ascAppId": "6848192388"
+      }
+    }
+  }
+}

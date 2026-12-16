@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mochi 🍡 — m3u8 一键变无损 MP4</title>
+<meta name="description" content="Mochi：粘贴 m3u8 链接，无损封装成 MP4。重命名、播放、用其他 App 打开、一键发送到 NAS。支持 iOS TestFlight 与 Android APK 直接下载安装。">
+<meta property="og:title" content="Mochi 🍡 — m3u8 一键变无损 MP4">
+<meta property="og:description" content="粘贴 m3u8，无损 MP4，发到你的 NAS。支持 iOS TestFlight 与 Android APK 直接下载。">
+<meta property="og:image" content="https://mochi.longye.dev/og.png">
+<link rel="icon" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+
+<header class="nav">
+  <a class="brand" href="#"><img src="/icon.png" alt="Mochi"><span>Mochi</span></a>
+  <nav>
+    <a href="#features" data-i18n="nav_features">特色</a>
+    <a href="#how" data-i18n="nav_how">怎么用</a>
+    <a class="pill dark" href="#download" data-i18n="nav_dl">下载 App</a>
+    <button id="lang" class="lang" aria-label="language">EN</button>
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-text">
+    <span class="tag" data-i18n="tag">🍡 HLS → MP4 · 无损 · iOS &amp; Android</span>
+    <h1 data-i18n-html="h1">粘贴 m3u8，<br><em>软软糯糯</em>变成 MP4</h1>
+    <p class="lead" data-i18n="lead">在网页上复制 m3u8 公开链接，打开 Mochi 粘贴即下载。不转码、不降画质，下完可以重命名、直接播放、交给其他 App，或一键发到你的 NAS。</p>
+    <div class="cta">
+      <a class="pill big pink" href="https://testflight.apple.com/join/63AVvS4h" target="_blank" rel="noopener" data-i18n="cta_ios"> iOS TestFlight</a>
+      <a class="pill big dark" href="/download/mochi.apk" download="Mochi-1.0.0.apk" data-i18n="cta_apk">🤖 下载 Android APK</a>
+    </div>
+    <ul class="mini">
+      <li data-i18n="m1">🔒 全程本地，无账号</li>
+      <li data-i18n="m2">✨ 无损封装</li>
+      <li data-i18n="m3">🗄️ WebDAV 直传 NAS</li>
+    </ul>
+  </div>
+
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="screen">
+        <div class="app-head"><div><b>Mochi 🍡</b><small>3 个视频 · 1.2 GB</small></div><span class="round">▤</span></div>
+        <div class="clip"><span class="spark">✦</span><div><b data-i18n="p_clip">剪贴板里有 m3u8 链接</b><small>https://cdn.example.com/v/index.m3u8</small></div></div>
+        <div class="row"><div class="cover c1">▶</div><div class="info"><b>夏日祭 2024</b><div class="chips"><i>842 MB</i><i class="s">42:10</i><i class="l">1080p</i></div></div></div>
+        <div class="row"><div class="cover c3">▶</div><div class="info"><b>Lecture 07</b><div class="chips"><i>318 MB</i><i class="s">1:12:03</i><i class="l">720p</i></div></div></div>
+        <div class="row dl"><div class="cover c2">☁</div><div class="info"><b>Travel vlog</b><div class="bar"><span id="demo-bar"></span></div><small id="demo-txt">0% · 0/120</small></div></div>
+        <div class="fab">📋 <span data-i18n="p_paste">粘贴链接</span></div>
+      </div>
+    </div>
+    <div class="float f1">🎞️</div><div class="float f2">🗄️</div><div class="float f3">✨</div>
+  </div>
+</section>
+
+<section id="features" class="section">
+  <h2 data-i18n="f_title">圆滚滚的小功能，样样都实用</h2>
+  <div class="grid">
+    <article class="card pinkc"><div class="ico">✨</div><h3 data-i18n="f1t">无损 MP4</h3><p data-i18n="f1p">直接重新封装 TS / fMP4 分片，不转码，画质和声音一比一保留。</p></article>
+    <article class="card mintc"><div class="ico">📋</div><h3 data-i18n="f2t">复制即识别</h3><p data-i18n="f2p">剪贴板里有 m3u8？打开 App 自动提示，一键解析时长、分片数和清晰度。</p></article>
+    <article class="card lilacc"><div class="ico">🎚️</div><h3 data-i18n="f3t">多清晰度</h3><p data-i18n="f3p">主播放列表自动展开，想要 1080p 还是省流量的 480p，自己选。</p></article>
+    <article class="card peachc"><div class="ico">✏️</div><h3 data-i18n="f4t">好管理</h3><p data-i18n="f4p">下载完随时重命名、播放、复制源链接或删除，列表圆润清爽。</p></article>
+    <article class="card skyc"><div class="ico">📤</div><h3 data-i18n="f5t">用其他 App 打开</h3><p data-i18n="f5p">系统分享面板一点即达：VLC、Infuse、文件 App、网盘……想去哪去哪。</p></article>
+    <article class="card pinkc"><div class="ico">🗄️</div><h3 data-i18n="f6t">直传 NAS</h3><p data-i18n="f6p">填一次 WebDAV 地址，群晖、威联通、Alist、绿联都能一键发送。</p></article>
+  </div>
+</section>
+
+<section id="how" class="section">
+  <h2 data-i18n="h_title">三步，吃掉一个视频</h2>
+  <div class="steps">
+    <div class="step"><span class="num">1</span><h3 data-i18n="s1t">复制</h3><p data-i18n="s1p">在任意网页里找到视频的 .m3u8 公开地址并复制。</p></div>
+    <div class="step"><span class="num">2</span><h3 data-i18n="s2t">粘贴</h3><p data-i18n="s2p">打开 Mochi，点「粘贴链接」，选清晰度，开始下载。</p></div>
+    <div class="step"><span class="num">3</span><h3 data-i18n="s3t">享用</h3><p data-i18n="s3p">改名、播放、分享，或者直接丢进你的 NAS。</p></div>
+  </div>
+</section>
+
+<section id="download" class="section dl-sec">
+  <div class="dl-card">
+    <img src="/icon.png" class="dl-icon" alt="Mochi">
+    <h2 data-i18n="d_title">带一只 Mochi 回家</h2>
+    <p data-i18n="d_p">免费、无广告、开箱即用。直接用手机扫码，或点击下方按钮立即安装。</p>
+
+    <div class="dl-grid">
+      <div class="dl-box">
+        <div class="dl-badge ios"> iOS · TestFlight</div>
+        <h3 data-i18n="ios_t">iPhone / iPad</h3>
+        <div class="qr"><img src="/qr-ios.svg" alt="iOS TestFlight QR"></div>
+        <a class="pill big pink full" href="https://testflight.apple.com/join/63AVvS4h" target="_blank" rel="noopener" data-i18n="ios_btn">在 TestFlight 安装</a>
+        <p class="hint" data-i18n="ios_hint">需先在 App Store 免费安装 TestFlight，点按钮或扫码即可加入测试并安装 v1.0.0。</p>
+      </div>
+
+      <div class="dl-box">
+        <div class="dl-badge apk">🤖 Android · APK</div>
+        <h3 data-i18n="apk_t">Android 直接安装</h3>
+        <div class="qr"><img src="/qr-apk.svg" alt="Android APK QR"></div>
+        <a class="pill big dark full" href="/download/mochi.apk" download="Mochi-1.0.0.apk" data-i18n="apk_btn">直接下载 APK</a>
+        <p class="hint" data-i18n="apk_hint">v1.0.0 通用安装包，下载后直接点击安装，无需谷歌商店（如提示允许未知来源即可）。</p>
+      </div>
+    </div>
+
+    <small class="note" data-i18n="d_note">仅用于下载你有权保存的公开视频；不支持 DRM / 加密流。</small>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>Made with 🍡 at <a href="https://longye.dev">longye.dev</a></span>
+  <span class="sep">·</span>
+  <a href="https://github.com/Erchoc/hls2mp4/tree/main/mochi" target="_blank" rel="noopener" data-i18n="footer_src">开源代码</a>
+</footer>
+<script src="/app.js"></script>
+</body>
+</html>

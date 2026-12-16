@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mochi-longye-dev",
+  "main": "./worker.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page"
+  },
+  "r2_buckets": [
+    {
+      "binding": "RELEASES",
+      "bucket_name": "mochi-releases"
+    }
+  ],
+  "routes": [
+    {
+      "pattern": "mochi.longye.dev",
+      "custom_domain": true
+    }
+  ]
+}

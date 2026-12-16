@@ -1,0 +1,51 @@
+name: Build Mochi Android APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mochi/app/package-lock.json
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Install dependencies
+        working-directory: mochi/app
+        run: npm ci
+
+      - name: Prebuild Android
+        working-directory: mochi/app
+        run: npx expo prebuild --platform android --non-interactive --clean
+
+      - name: Allow cleartext HTTP for local NAS WebDAV & public HTTP m3u8
+        working-directory: mochi/app
+        run: |
+          python3 - <<'EOF'
+          p = 'android/app/src/main/AndroidManifest.xml'
+          s = open(p).read()
+          if 'usesCleartextTraffic' not in s:
+              s = s.replace('<application', '<application android:usesCleartextTraffic="true"', 1)
+              open(p, 'w').write(s)
+          EOF
+
+      - name: Build release APK
+        working-directory: mochi/app/android
+        run: ./gradlew assembleRelease --no-daemon
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mochi-android-apk
+          path: mochi/app/android/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
